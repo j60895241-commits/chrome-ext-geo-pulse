@@ -1,12 +1,11 @@
 /**
- * GEO Pulse — 实时检测当前网页的 AI 搜索可见度 (GEO/AEO)
- * 真实读取：页面 DOM (Title, Meta, H1, Table, JSON-LD) + robots.txt (AI 爬虫权限) + /llms.txt
+ * GEO Pulse — Real-time AI Search Visibility (GEO/AEO) Auditor
+ * Inspects page DOM (Title, Meta, H1, Tables, JSON-LD), robots.txt AI crawler rules, and /llms.txt.
  */
 
 let latestAudit = null;
 let isPro = false;
 
-// 轻量离线授权校验前缀（你收到 $19 PayPal 付款后发给客户如 GEOPRO-2026-XXXX 即可秒激活）
 function isValidLicenseKey(key) {
   return /^GEOPRO-[A-Z0-9]{4,12}(-[A-Z0-9]{4,12})?$/i.test(String(key || '').trim());
 }
@@ -361,7 +360,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       updateProUI();
       showToast('✓ GEO Pulse Pro activated permanently!');
     } else {
-      showToast('Invalid key format. Example: GEOPRO-2026-ABCD', true);
+      showToast('Invalid license key. Please check your receipt email.', true);
     }
   });
 
